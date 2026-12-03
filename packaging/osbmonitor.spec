@@ -3,7 +3,7 @@
 %endif
 
 Name:           osbmonitor
-Version:        0.1.3
+Version:        0.1.4
 Release:        1%{?dist}
 Summary:        KDE Plasma 6 panel widget for openSUSE Build Service status
 
@@ -14,7 +14,6 @@ URL:            https://github.com/Agundur-KDE/OSBMonitor
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  qt6-base-devel
-BuildRequires:  qt6-declarative-devel
 BuildRequires:  kf6-extra-cmake-modules
 
 
@@ -72,6 +71,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/osbmonitor.png
 
 %changelog
+* Thu Dec 03 2026 Alec <info@agundur.de> - 0.1.4
+- Remove unused Qt Declarative build dependency.
+
 * Fri Nov 13 2026 Alec <info@agundur.de> - 0.1.3
 - Add an option to treat disabled builds as neutral in the list and panel.
 - Keep errors and active builds visible across architectures.

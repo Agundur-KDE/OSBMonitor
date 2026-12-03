@@ -98,12 +98,12 @@ jobs:
         # does not trigger OBS to re-run the obs_scm service on its own.
         run: osc api -X POST "/source/home:Agundur/OSBMonitor?cmd=runservice"
 
-      - name: Wait for OBS build to settle
+      - name: Wait for Tumbleweed RPM builds
         run: |
           set -euo pipefail
           cd obs-pkg
           for i in $(seq 1 60); do
-            out="$(osc results)"
+            out="$(osc results --repo openSUSE_Tumbleweed)"
             echo "$out"
             if ! grep -qE "broken|blocked|scheduled|building|dispatching|signing|finished|\*" <<<"$out"; then
               break
